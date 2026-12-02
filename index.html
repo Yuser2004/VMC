@@ -7,14 +7,14 @@
   <title>VMC Reuniones | Panel principal</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/importador.css">
-  <link rel="stylesheet" href="css/asignaciones.css?v=presidente1">
+  <link rel="stylesheet" href="css/asignaciones.css?v=guias-20261202-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script defer src="js/config.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script defer src="js/epub-parser.js"></script>
-  <script defer src="js/importador.js"></script>
-  <script defer src="js/asignaciones.js?v=presidente1"></script>
+  <script defer src="js/importador.js?v=guias-20261202-1"></script>
+  <script defer src="js/asignaciones.js?v=guias-20261202-1"></script>
   <script defer src="js/editor-enlace.js"></script>
 </head>
 <body>
@@ -58,17 +58,30 @@
         </section>
         <section class="page" id="page-reuniones" aria-labelledby="reunionesTitle" hidden>
           <div class="eyebrow">PROGRAMACIÓN</div>
-          <div class="page-heading"><div><h1 id="reunionesTitle">Reuniones</h1><p>Importa la Guía de Actividades y revisa cada semana antes de asignar publicadores.</p></div></div>
+          <div class="page-heading"><div><h1 id="reunionesTitle">Reuniones</h1><p>Gestiona las guías importadas por periodo y prepara las asignaciones de cada semana.</p></div></div>
           <div id="vmc-asignaciones" class="assign-root">
             <div class="assign-header">
-              <div><h2>Asignar publicadores</h2><p>Selecciona una semana guardada y asigna cada puesto según la parte.</p></div>
-              <button type="button" id="assignRefresh" class="import-btn import-btn--secondary">Actualizar semanas</button>
+              <div><div class="assign-kicker">PLANIFICACIÓN SEMANAL</div><h2>Programar reuniones</h2><p>Organiza las reuniones por guía de actividades. Elige primero la guía y después la semana que vas a preparar.</p></div>
+              <button type="button" id="assignRefresh" class="import-btn import-btn--secondary assign-refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.7 9A7 7 0 0 1 18 7l2 5M4 12l2 5a7 7 0 0 0 12.3-2"/></svg> Actualizar guías</button>
             </div>
-            <div class="assign-toolbar">
-              <label for="assignWeek">Semana guardada en Supabase</label>
-              <select id="assignWeek" aria-label="Semana a asignar"><option value="">Selecciona una semana…</option></select>
-              <button id="assignSave" type="button" class="import-btn" disabled>Guardar asignaciones</button>
-               <button id="openS140Editor" type="button" class="import-btn import-btn--secondary" disabled title="Abrir el editor con la semana seleccionada">Abrir editor S-140</button>
+            <div class="assign-workflow" aria-label="Selección de guía y semana">
+              <div class="assign-step" id="assignGuideStep">
+                <div class="assign-step-heading"><span class="assign-step-number" aria-hidden="true">01</span><div><label for="assignGuide">Guía de actividades</label><p>Selecciona el periodo de la guía que quieres organizar.</p></div></div>
+                <div class="assign-select-wrap"><select id="assignGuide" aria-label="Guía de actividades" disabled><option value="">Cargando guías…</option></select></div>
+                <p id="assignGuideMeta" class="assign-step-hint" aria-live="polite">Consultando programas guardados en Supabase…</p>
+              </div>
+              <div class="assign-step assign-step--week" id="assignWeekStep" hidden>
+                <div class="assign-step-heading"><span class="assign-step-number" aria-hidden="true">02</span><div><label for="assignWeek">Semana guardada</label><p>Solo se muestran las semanas de la guía seleccionada.</p></div></div>
+                <div class="assign-select-wrap"><select id="assignWeek" aria-label="Semana a asignar" disabled><option value="">Selecciona una semana…</option></select></div>
+                <p id="assignWeekMeta" class="assign-step-hint">Elige una semana para ver sus partes y asignaciones.</p>
+              </div>
+              <div class="assign-actions" id="assignActions" hidden>
+                <div class="assign-actions-copy"><strong>Semana seleccionada</strong><span>Puedes asignar publicadores a continuación o abrir su hoja S-140.</span></div>
+                <div class="assign-actions-buttons">
+                  <button id="assignSave" type="button" class="import-btn" disabled>Guardar asignaciones</button>
+                  <button id="openS140Editor" type="button" class="import-btn import-btn--secondary" disabled title="Abrir el editor con la semana seleccionada">Abrir editor S-140</button>
+                </div>
+              </div>
             </div>
             <div id="assignStatus" class="import-message" role="status" aria-live="polite"></div>
             <div id="assignSummary" class="assign-summary" hidden></div>

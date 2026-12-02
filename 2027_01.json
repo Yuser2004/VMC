@@ -1,0 +1,1303 @@
+{
+  "version_formato": 2,
+  "grupo_id": "2027_01",
+  "grupo_nombre": "Enero - Febrero 2027",
+  "titulo_fuente": "Guía de actividades, enero y febrero de 2027",
+  "archivo_origen": "mwb_S_202701.epub",
+  "semanas": [
+    {
+      "semana": "4-10 DE ENERO",
+      "semana_inicio": "2027-01-04",
+      "semana_fin": "2027-01-10",
+      "lectura": "EZEQUIEL 11, 12",
+      "partes": [
+        {
+          "clave_importacion": "2027-01-04-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 83",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. “Tal vez presten atención”",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 12:17-28 (th lección 11)."
+        },
+        {
+          "clave_importacion": "2027-01-04-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Hagamos revisitas",
+          "minutos": 3,
+          "indicaciones": "DE CASA EN CASA. Enseña una verdad bíblica del apéndice A del folleto Una obra de amor. Termina la conversación cuando la persona te diga que está ocupada (lmd lección 7 punto 4)."
+        },
+        {
+          "clave_importacion": "2027-01-04-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos revisitas",
+          "minutos": 4,
+          "indicaciones": "PREDICACIÓN INFORMAL. Vuelve a hablar con una persona que en una ocasión anterior te dijo que estaba ocupada. Enséñale una verdad del apéndice A del folleto Una obra de amor (lmd lección 8 punto 3)."
+        },
+        {
+          "clave_importacion": "2027-01-04-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. ¿Qué dirías?",
+          "minutos": 5,
+          "indicaciones": "Análisis con el auditorio. PREDICACIÓN INFORMAL. Repasa brevemente Una obra de amor lección 1 punto 5. Menciona la imagen y luego pregunta:"
+        },
+        {
+          "clave_importacion": "2027-01-04-010",
+          "orden": 10,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 2",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Necesidades de la congregación",
+          "minutos": 15,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "gwt libro 26 párrs. 1-6 y recuadro 26-A."
+        },
+        {
+          "clave_importacion": "2027-01-04-013",
+          "orden": 13,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 164",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-04-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "11-17 DE ENERO",
+      "semana_inicio": "2027-01-11",
+      "semana_fin": "2027-01-17",
+      "lectura": "EZEQUIEL 13, 14",
+      "partes": [
+        {
+          "clave_importacion": "2027-01-11-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 39",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. Jehová valora tus esfuerzos por hacer lo correcto",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 14:12-23 (th lección 2)."
+        },
+        {
+          "clave_importacion": "2027-01-11-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Empecemos conversaciones",
+          "minutos": 3,
+          "indicaciones": "PREDICACIÓN INFORMAL. Muéstrale una verdad bíblica a una persona que ves en tu día a día (lmd lección 1 punto 3)."
+        },
+        {
+          "clave_importacion": "2027-01-11-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos revisitas",
+          "minutos": 4,
+          "indicaciones": "PREDICACIÓN INFORMAL. Responde a una pregunta que surgió en una conversación anterior (lmd lección 9 punto 5)."
+        },
+        {
+          "clave_importacion": "2027-01-11-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Expliquemos nuestras creencias",
+          "minutos": 5,
+          "indicaciones": "Escenificación. ijwfq artículo 66. Tema: ¿Cómo tratan los testigos de Jehová a quienes ya no pertenecen a su religión? (th lección 4)."
+        },
+        {
+          "clave_importacion": "2027-01-11-010",
+          "orden": 10,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 56",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Joven, siéntete orgulloso de ser testigo de Jehová",
+          "minutos": 15,
+          "indicaciones": "Análisis con el auditorio."
+        },
+        {
+          "clave_importacion": "2027-01-11-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "gwt libro 26 párrs. 7-11 y recuadros 26-B y 26-C."
+        },
+        {
+          "clave_importacion": "2027-01-11-013",
+          "orden": 13,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 98",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-11-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "18-24 DE ENERO",
+      "semana_inicio": "2027-01-18",
+      "semana_fin": "2027-01-24",
+      "lectura": "EZEQUIEL 15, 16",
+      "partes": [
+        {
+          "clave_importacion": "2027-01-18-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 130",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. “Ya no me sentiré provocado”",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 16:53-63 (th lección 5)."
+        },
+        {
+          "clave_importacion": "2027-01-18-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Empecemos conversaciones",
+          "minutos": 3,
+          "indicaciones": "PREDICACIÓN INFORMAL. Muéstrale una de las verdades del apéndice A del folleto Una obra de amor a un vecino (lmd lección 2 punto 5)."
+        },
+        {
+          "clave_importacion": "2027-01-18-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos revisitas",
+          "minutos": 4,
+          "indicaciones": "DE CASA EN CASA. Ofrece un curso de la Biblia (lmd lección 8 punto 4)."
+        },
+        {
+          "clave_importacion": "2027-01-18-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Expliquemos nuestras creencias",
+          "minutos": 5,
+          "indicaciones": "Discurso. ijwbq artículo 195. Título: ¿Qué significa el mandato de Jesús “amen a sus enemigos”? (th lección 3)."
+        },
+        {
+          "clave_importacion": "2027-01-18-010",
+          "orden": 10,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 58",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. No te olvides de volver",
+          "minutos": 15,
+          "indicaciones": "Análisis con el auditorio."
+        },
+        {
+          "clave_importacion": "2027-01-18-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "gwt libro 26 párrs. 12-24 y recuadro 26-D."
+        },
+        {
+          "clave_importacion": "2027-01-18-013",
+          "orden": 13,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 159",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-18-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "25-31 DE ENERO",
+      "semana_inicio": "2027-01-25",
+      "semana_fin": "2027-01-31",
+      "lectura": "EZEQUIEL 17, 18",
+      "partes": [
+        {
+          "clave_importacion": "2027-01-25-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 30",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. Somos responsables ante Jehová de nuestras acciones",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 18:1-13 (th lección 10)."
+        },
+        {
+          "clave_importacion": "2027-01-25-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Hagamos discípulos",
+          "minutos": 2,
+          "indicaciones": "Discurso a cargo del presidente de la reunión. Repasa brevemente Una obra de amor lección 11 punto 3."
+        },
+        {
+          "clave_importacion": "2027-01-25-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos discípulos",
+          "minutos": 3,
+          "indicaciones": "lff lección 20 introducción y punto 1. Escenifica cómo no aplicar Una obra de amor lección 11 punto 3."
+        },
+        {
+          "clave_importacion": "2027-01-25-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Hagamos discípulos",
+          "minutos": 3,
+          "indicaciones": "lff lección 20 puntos 2, 3 (lmd lección 11 punto 3)."
+        },
+        {
+          "clave_importacion": "2027-01-25-010",
+          "orden": 10,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Hagamos discípulos",
+          "minutos": 4,
+          "indicaciones": "lff lección 20 punto 4 (lmd lección 11 punto 3)."
+        },
+        {
+          "clave_importacion": "2027-01-25-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 3",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Confía en Jehová cuando te enfrentes a problemas de salud",
+          "minutos": 15,
+          "indicaciones": "Análisis con el auditorio."
+        },
+        {
+          "clave_importacion": "2027-01-25-013",
+          "orden": 13,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 9,
+          "titulo": "9. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "gwt libro 26 recuadro “Sácale provecho al libro de Ezequiel”."
+        },
+        {
+          "clave_importacion": "2027-01-25-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 94",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-01-25-016",
+          "orden": 16,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "1-7 DE FEBRERO",
+      "semana_inicio": "2027-02-01",
+      "semana_fin": "2027-02-07",
+      "lectura": "EZEQUIEL 19, 20",
+      "partes": [
+        {
+          "clave_importacion": "2027-02-01-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 11",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. “Actué por causa de mi nombre”",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 20:1-10 (th lección 11)."
+        },
+        {
+          "clave_importacion": "2027-02-01-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. ¿Qué dirías?",
+          "minutos": 5,
+          "indicaciones": "Análisis con el auditorio. DE CASA EN CASA. Repasa brevemente Una obra de amor lección 2 punto 3. Menciona la imagen y luego pregunta:"
+        },
+        {
+          "clave_importacion": "2027-02-01-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos revisitas",
+          "minutos": 2,
+          "indicaciones": "DE CASA EN CASA. Invita a la persona a una reunión (lmd lección 9 punto 5)."
+        },
+        {
+          "clave_importacion": "2027-02-01-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Discurso",
+          "minutos": 5,
+          "indicaciones": "lmd apéndice A punto 23. Título: El Reino de Dios es la única solución a los problemas de la humanidad (th lección 18)."
+        },
+        {
+          "clave_importacion": "2027-02-01-010",
+          "orden": 10,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 76",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Cómo mantener el entusiasmo en la predicación",
+          "minutos": 15,
+          "indicaciones": "Análisis con el auditorio."
+        },
+        {
+          "clave_importacion": "2027-02-01-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "wcg cap. 24."
+        },
+        {
+          "clave_importacion": "2027-02-01-013",
+          "orden": 13,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 128",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-01-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "8-14 DE FEBRERO",
+      "semana_inicio": "2027-02-08",
+      "semana_fin": "2027-02-14",
+      "lectura": "EZEQUIEL 21, 22",
+      "partes": [
+        {
+          "clave_importacion": "2027-02-08-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 122",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. Mantente moralmente limpio en un mundo moralmente sucio",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 22:1-12 (th lección 5)."
+        },
+        {
+          "clave_importacion": "2027-02-08-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Empecemos conversaciones",
+          "minutos": 3,
+          "indicaciones": "PREDICACIÓN PÚBLICA. (lmd lección 4 punto 5)."
+        },
+        {
+          "clave_importacion": "2027-02-08-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos revisitas",
+          "minutos": 4,
+          "indicaciones": "DE CASA EN CASA. (lmd lección 8 punto 3)."
+        },
+        {
+          "clave_importacion": "2027-02-08-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Expliquemos nuestras creencias",
+          "minutos": 5,
+          "indicaciones": "Escenificación. ijwhf artículo 34. Tema: ¿Deberíamos vivir juntos antes de casarnos? (th lección 12)."
+        },
+        {
+          "clave_importacion": "2027-02-08-010",
+          "orden": 10,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 104",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Que nada te impida servirle a Jehová con una conciencia limpia",
+          "minutos": 15,
+          "indicaciones": "Análisis con el auditorio."
+        },
+        {
+          "clave_importacion": "2027-02-08-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "wcg cap. 25."
+        },
+        {
+          "clave_importacion": "2027-02-08-013",
+          "orden": 13,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 114",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-08-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "15-21 DE FEBRERO",
+      "semana_inicio": "2027-02-15",
+      "semana_fin": "2027-02-21",
+      "lectura": "EZEQUIEL 23, 24",
+      "partes": [
+        {
+          "clave_importacion": "2027-02-15-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 49",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. ¿Qué aprendemos de la historia de Oholá y Oholibá?",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 23:36-45 (th lección 2)."
+        },
+        {
+          "clave_importacion": "2027-02-15-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Empecemos conversaciones",
+          "minutos": 3,
+          "indicaciones": "DE CASA EN CASA. Use un tratado para empezar una conversación (lmd lección 1 punto 5)."
+        },
+        {
+          "clave_importacion": "2027-02-15-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos revisitas",
+          "minutos": 4,
+          "indicaciones": "PREDICACIÓN INFORMAL. La vez pasada la persona mencionó que había perdido su empleo (lmd lección 9 punto 5)."
+        },
+        {
+          "clave_importacion": "2027-02-15-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Discurso",
+          "minutos": 5,
+          "indicaciones": "mrt artículo 49. Título: ¿Qué dice la Biblia sobre la veneración de imágenes? (th lección 9)."
+        },
+        {
+          "clave_importacion": "2027-02-15-010",
+          "orden": 10,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 73",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Informe de servicio anual",
+          "minutos": 15,
+          "indicaciones": "Análisis con el auditorio."
+        },
+        {
+          "clave_importacion": "2027-02-15-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "wcg cap. 26."
+        },
+        {
+          "clave_importacion": "2027-02-15-013",
+          "orden": 13,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-014",
+          "orden": 14,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 124",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-15-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    },
+    {
+      "semana": "22-28 DE FEBRERO",
+      "semana_inicio": "2027-02-22",
+      "semana_fin": "2027-02-28",
+      "lectura": "EZEQUIEL 25, 26",
+      "partes": [
+        {
+          "clave_importacion": "2027-02-22-001",
+          "orden": 1,
+          "seccion": "apertura",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 107",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-002",
+          "orden": 2,
+          "seccion": "apertura",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración inicial",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-003",
+          "orden": 3,
+          "seccion": "apertura",
+          "tipo": "introduccion",
+          "numero_visible": null,
+          "titulo": "Palabras de introducción",
+          "minutos": 1,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-004",
+          "orden": 4,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 1,
+          "titulo": "1. Aprendamos de cómo los israelitas trataron a otras naciones",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-005",
+          "orden": 5,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 2,
+          "titulo": "2. Busquemos perlas escondidas",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-006",
+          "orden": 6,
+          "seccion": "tesoros",
+          "tipo": "parte",
+          "numero_visible": 3,
+          "titulo": "3. Lectura de la Biblia",
+          "minutos": 4,
+          "indicaciones": "Eze 25:1-11 (th lección 5)."
+        },
+        {
+          "clave_importacion": "2027-02-22-007",
+          "orden": 7,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 4,
+          "titulo": "4. Hagamos discípulos",
+          "minutos": 2,
+          "indicaciones": "Discurso a cargo del presidente de la reunión. Repasa brevemente Una obra de amor lección 11 punto 4."
+        },
+        {
+          "clave_importacion": "2027-02-22-008",
+          "orden": 8,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 5,
+          "titulo": "5. Hagamos discípulos",
+          "minutos": 3,
+          "indicaciones": "lff lección 30 introducción. Escenifica cómo no aplicar Una obra de amor lección 11 punto 4."
+        },
+        {
+          "clave_importacion": "2027-02-22-009",
+          "orden": 9,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 6,
+          "titulo": "6. Hagamos discípulos",
+          "minutos": 3,
+          "indicaciones": "lff lección 30 introducción (lmd lección 11 punto 4)."
+        },
+        {
+          "clave_importacion": "2027-02-22-010",
+          "orden": 10,
+          "seccion": "maestros",
+          "tipo": "parte",
+          "numero_visible": 7,
+          "titulo": "7. Hagamos discípulos",
+          "minutos": 4,
+          "indicaciones": "lff lección 19 introducción (lmd lección 11 punto 4)."
+        },
+        {
+          "clave_importacion": "2027-02-22-011",
+          "orden": 11,
+          "seccion": "vida",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 64",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-012",
+          "orden": 12,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 8,
+          "titulo": "8. Necesidades de la congregación",
+          "minutos": 10,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-013",
+          "orden": 13,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 9,
+          "titulo": "9. El sábado 27 de febrero comienza la campaña de la Conmemoración",
+          "minutos": 5,
+          "indicaciones": "Discurso a cargo del superintendente de servicio. Explica los planes de la congregación para la campaña, el discurso especial y la Conmemoración. Anima a todos a predicar más durante marzo y abril. Los publicadores tienen la opción de hacer el precursorado auxiliar de 15 horas."
+        },
+        {
+          "clave_importacion": "2027-02-22-014",
+          "orden": 14,
+          "seccion": "vida",
+          "tipo": "parte",
+          "numero_visible": 10,
+          "titulo": "10. Estudio bíblico de la congregación",
+          "minutos": 30,
+          "indicaciones": "wcg cap. 27."
+        },
+        {
+          "clave_importacion": "2027-02-22-015",
+          "orden": 15,
+          "seccion": "cierre",
+          "tipo": "conclusion",
+          "numero_visible": null,
+          "titulo": "Palabras de conclusión",
+          "minutos": 3,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-016",
+          "orden": 16,
+          "seccion": "cierre",
+          "tipo": "cancion",
+          "numero_visible": null,
+          "titulo": "Canción 35",
+          "minutos": null,
+          "indicaciones": ""
+        },
+        {
+          "clave_importacion": "2027-02-22-017",
+          "orden": 17,
+          "seccion": "cierre",
+          "tipo": "oracion",
+          "numero_visible": null,
+          "titulo": "Oración final",
+          "minutos": null,
+          "indicaciones": ""
+        }
+      ]
+    }
+  ]
+}

@@ -160,6 +160,9 @@
         `${data.partes_guardadas} elementos y ${data.puestos_creados} puesto(s) de asignación.` +
         (omitidas ? ` ${omitidas} semana(s) ya existían y se conservaron sin cambios.` : '');
       showStatus(resumen, 'success');
+      window.dispatchEvent(new CustomEvent('vmc-programa-guardado', {
+        detail: { grupo_id: result.json.grupo_id || '' }
+      }));
     } catch (error) {
       console.error('[VMC] No se pudo guardar el programa:', error);
       showStatus(`No se guardó el programa: ${error.message}`, 'error');

@@ -47,3 +47,152 @@
 .assign-presidency .assign-grid{grid-template-columns:minmax(220px,420px)}
 @media(max-width:700px){.assign-picker-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 12px}.assign-picker-search{grid-column:1/-1}.assign-picker-head{padding:12px 12px 4px}.assign-picker-list{padding:4px 12px;min-height:110px}.assign-picker-person small{font-size:.72rem}}
 @media(max-width:430px){.assign-picker{width:calc(100vw - 12px);height:94dvh;max-height:94dvh}.assign-picker-filters{gap:6px}.assign-picker-filters input,.assign-picker-filters select{height:34px;padding:5px 6px;font-size:.78rem}.assign-picker-footer{padding:6px 10px}.assign-picker-person{padding:8px 10px}}
+
+/* ========================================================================
+   VMC · Reuniones por guía · interfaz secuencial
+   Todos los cambios están limitados a la página de Reuniones.
+   ======================================================================== */
+#page-reuniones {
+  --meeting-ink:#172b49;
+  --meeting-muted:#637791;
+  --meeting-border:#dce6f2;
+  --meeting-blue:#2459ac;
+  --meeting-blue-dark:#193e7a;
+}
+#page-reuniones [hidden] {display:none !important}
+#page-reuniones .assign-root {margin:22px 0 28px}
+#page-reuniones .assign-header {align-items:flex-end;gap:16px;margin-bottom:19px}
+#page-reuniones .assign-header h2 {margin:3px 0 5px;color:var(--meeting-ink);font-size:1.27rem;letter-spacing:-.025em}
+#page-reuniones .assign-header p {max-width:690px;line-height:1.5;font-size:.86rem;color:var(--meeting-muted)}
+#page-reuniones .assign-kicker {color:#3b70bd;font-size:.67rem;font-weight:800;letter-spacing:.13em}
+
+/* Botones: el antiguo import-btn solo tenía estilos dentro del importador. */
+#page-reuniones .import-btn,
+#page-reuniones #vmc-importador .import-btn {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:43px;padding:11px 16px;
+  border:1px solid transparent;border-radius:11px;
+  background:var(--meeting-blue);color:#fff;
+  box-shadow:0 2px 5px rgba(31,66,119,.09);
+  font:inherit;font-size:.83rem;font-weight:700;line-height:1.25;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+#page-reuniones .import-btn:hover:not(:disabled),
+#page-reuniones #vmc-importador .import-btn:hover:not(:disabled) {
+  background:var(--meeting-blue-dark);box-shadow:0 5px 13px rgba(31,66,119,.16);
+  transform:translateY(-1px);
+}
+#page-reuniones .import-btn--secondary,
+#page-reuniones #vmc-importador .import-btn--secondary {
+  color:#284d7d;background:#fff;border-color:#ccdae9;box-shadow:0 1px 2px rgba(26,56,96,.045);
+}
+#page-reuniones .import-btn--secondary:hover:not(:disabled),
+#page-reuniones #vmc-importador .import-btn--secondary:hover:not(:disabled) {
+  color:#173e72;background:#f0f6ff;border-color:#95b5e2;
+}
+#page-reuniones .import-btn:disabled,
+#page-reuniones #vmc-importador .import-btn:disabled {
+  cursor:not-allowed;background:#eff3f8;color:#90a0b3;border-color:#e2e8f1;
+  box-shadow:none;opacity:1;transform:none;
+}
+#page-reuniones .assign-refresh svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Selects nativos y accesibles, con flecha, bordes y foco coherentes. */
+#page-reuniones select,
+#page-reuniones #vmc-importador select {
+  display:block;min-width:0;max-width:100%;
+  padding:11px 40px 11px 14px;min-height:44px;
+  border:1px solid #c9d7e9;border-radius:11px;
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23586e8d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position:right 13px center;background-size:16px 16px;background-repeat:no-repeat;
+  color:var(--meeting-ink);font:inherit;font-size:.89rem;line-height:1.35;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+#page-reuniones select:hover:not(:disabled),
+#page-reuniones #vmc-importador select:hover:not(:disabled) {border-color:#8cadde;background-color:#fbfdff}
+#page-reuniones select:focus-visible,
+#page-reuniones #vmc-importador select:focus-visible,
+#page-reuniones .import-btn:focus-visible,
+#page-reuniones #vmc-importador .import-btn:focus-visible,
+#page-reuniones .assign-person-button:focus-visible,
+#page-reuniones .assign-picker-person:focus-visible {
+  outline:2px solid #3d78d2;outline-offset:2px;box-shadow:0 0 0 4px rgba(61,120,210,.12);
+}
+#page-reuniones select:disabled {color:#96a3b6;border-color:#e1e7ef;background-color:#f4f7fb;cursor:not-allowed}
+
+#page-reuniones .assign-workflow {
+  display:grid;grid-template-columns:1fr;gap:13px;
+  padding:16px;border:1px solid var(--meeting-border);border-radius:19px;
+  background:linear-gradient(155deg,#f7faff 0%,#fff 74%);
+  box-shadow:0 7px 25px rgba(22,54,92,.045);
+}
+#page-reuniones .assign-step {
+  padding:17px 18px 16px;border:1px solid #e0e8f3;border-radius:14px;
+  background:#fff;box-shadow:0 2px 8px rgba(30,57,91,.025);
+}
+#page-reuniones .assign-step--week {border-color:#bdd4f1;background:#fcfdff}
+#page-reuniones .assign-step-heading {display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+#page-reuniones .assign-step-number {
+  flex:0 0 35px;width:35px;height:35px;display:grid;place-items:center;
+  border-radius:10px;background:#eaf2ff;color:#285da9;font-size:.81rem;font-weight:800;
+}
+#page-reuniones .assign-step--week .assign-step-number {background:#dceafd}
+#page-reuniones .assign-step-heading label {display:block;color:var(--meeting-ink);font-size:.94rem;font-weight:780;line-height:1.3;margin:0 0 3px}
+#page-reuniones .assign-step-heading p {margin:0;color:var(--meeting-muted);font-size:.79rem;line-height:1.45}
+#page-reuniones .assign-select-wrap {max-width:720px}
+#page-reuniones .assign-select-wrap select {width:100%;font-size:.93rem;font-weight:550;min-height:48px}
+#page-reuniones .assign-step-hint {font-size:.77rem;color:#72829a;line-height:1.45;margin:9px 1px 0}
+#page-reuniones .assign-actions {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  padding:15px 18px;border:1px solid #cddff3;border-radius:14px;background:#edf5ff;
+}
+#page-reuniones .assign-actions-copy {display:grid;gap:4px}
+#page-reuniones .assign-actions-copy strong {font-size:.87rem;color:#1e467c}
+#page-reuniones .assign-actions-copy span {font-size:.77rem;color:#60799c;line-height:1.45}
+#page-reuniones .assign-actions-buttons {display:flex;gap:9px;flex-wrap:wrap}
+#page-reuniones #assignStatus {margin:12px 1px 0;padding:0;background:transparent;color:#5e7390;font-size:.82rem;line-height:1.45}
+#page-reuniones #assignStatus.import-message--error {color:#b32d3d}
+#page-reuniones #assignStatus.import-message--success {color:#216c51}
+#page-reuniones .assign-summary {margin:15px 0;border-radius:12px;border-color:#cbdff8;background:#f0f6fe;color:#265180;font-size:.82rem}
+#page-reuniones .assign-card {border-radius:13px;box-shadow:0 2px 12px rgba(22,54,92,.035)}
+#page-reuniones .assign-person-button {min-height:46px;border-radius:11px}
+#page-reuniones .assign-person-button:hover {background:#f5f9ff}
+#page-reuniones .assign-picker-filters select {min-height:36px;font-size:.82rem;padding:7px 32px 7px 10px;background-position:right 9px center}
+#page-reuniones .assign-picker-filters input {border-radius:10px;border-color:#c9d7e9}
+#page-reuniones .assign-picker-filters input:focus-visible {outline:2px solid #3d78d2;outline-offset:1px}
+
+#page-reuniones .assign-import-collapsible {
+  margin-top:27px;padding:0;border:1px solid var(--meeting-border);border-radius:15px;
+  background:#fff;overflow:hidden;
+}
+#page-reuniones .assign-import-collapsible>summary {
+  position:relative;list-style:none;display:flex;align-items:center;gap:10px;
+  padding:17px 19px;color:#294d7c;font-size:.89rem;font-weight:700;
+  cursor:pointer;user-select:none;
+}
+#page-reuniones .assign-import-collapsible>summary::-webkit-details-marker {display:none}
+#page-reuniones .assign-import-collapsible>summary::before {content:'+';display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#eaf2fc;color:#285da9;font-size:1.13rem}
+#page-reuniones .assign-import-collapsible[open]>summary::before {content:'−'}
+#page-reuniones .assign-import-collapsible>summary:hover {background:#f7faff}
+#page-reuniones .assign-import-collapsible #vmc-importador {margin:0;padding:0 17px 19px}
+#page-reuniones #vmc-importador .import-upload {background:#f8fbff}
+#page-reuniones #vmc-importador .import-intro {box-shadow:none}
+
+@media(max-width:720px) {
+  #page-reuniones .assign-header {align-items:stretch}
+  #page-reuniones .assign-refresh {width:100%}
+  #page-reuniones .assign-workflow {padding:11px;gap:10px}
+  #page-reuniones .assign-step {padding:14px 12px}
+  #page-reuniones .assign-actions {padding:13px}
+  #page-reuniones .assign-actions-buttons {width:100%}
+  #page-reuniones .assign-actions-buttons .import-btn {flex:1 1 190px;white-space:normal}
+}
+@media(max-width:450px) {
+  #page-reuniones .assign-step-heading {gap:9px}
+  #page-reuniones .assign-select-wrap select {font-size:.82rem;padding-left:10px}
+  #page-reuniones .assign-actions-buttons {flex-direction:column}
+  #page-reuniones .assign-actions-buttons .import-btn {width:100%;flex:none}
+}

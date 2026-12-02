@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const sheet = $('sheet-template');
   const status = $('editor-status');
   const defaults = {
-    fontSize:['--sheet-font-size','px',12.5], margin:['--sheet-margin','mm',10],
+    fontSize:['--sheet-font-size','px',11.5], margin:['--sheet-margin','mm',10],
     meetingGap:['--meeting-gap','px',25], hCong:['--cong-font-size','px',20.5],
     hPad:['--header-padding-bottom','px',4], secTitle:['--section-title-size','px',11],
     rowPad:['--row-padding-y','px',1.5]
@@ -18,13 +18,45 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   let client, weeks = [], currentKey = null;
   let requestNumber = 0;
-  // La semana elegida puede ser cualquiera; siempre se carga su par fijo.
-  // Por ejemplo: 2 -> (1,2), 3 -> (3,4), 9 -> (9,vacía).
+  // Las guías se separan por el bimestre al que pertenece su fecha de inicio.
+  // Una semana de diciembre que finaliza en enero pertenece a noviembre-diciembre.
+  // No se mezcla nunca la última semana impar con la primera de otra guía.
+  const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
+    'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  function guideKey(w) {
+    const [year, month] = String(w.semana_inicio).split('-').map(Number);
+    return `${year}_${String(Math.floor((month - 1) / 2) * 2 + 1).padStart(2,'0')}`;
+  }
+  function guideTitle(key) {
+    const [year, month] = key.split('_').map(Number);
+    return `Guía ${MONTHS[month - 1]} y ${MONTHS[month]} de ${year}`;
+  }
+  function guideGroups() {
+    const groups = new Map();
+    for (const w of weeks) {
+      const key = guideKey(w);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(w);
+    }
+    return groups;
+  }
+  function allPairs() {
+    const pairs = [];
+    for (const [key, group] of guideGroups()) {
+      for (let i = 0; i < group.length; i += 2) {
+        pairs.push({ key, top: group[i], bottom: group[i + 1] || null,
+          sheetNumber: Math.floor(i / 2) + 1 });
+      }
+    }
+    return pairs;
+  }
+  function chosenPairInfo() {
+    const selected = $('week-select').value;
+    return allPairs().find(p => p.top.id === selected || p.bottom?.id === selected) || null;
+  }
   function chosenPair() {
-    const ix = weeks.findIndex(w => w.id === $('week-select').value);
-    if (ix < 0) return [null, null];
-    const first = Math.floor(ix / 2) * 2;
-    return [weeks[first] || null, weeks[first + 1] || null];
+    const pair = chosenPairInfo();
+    return pair ? [pair.top, pair.bottom] : [null, null];
   }
   const html = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const state = msg => {status.textContent=msg;status.className=msg.startsWith('Error')?'error':msg.startsWith('ATENCIÓN')?'warn':'ok';};
@@ -45,6 +77,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   function weekText(w){
     const fmt = s => {const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'});};
     return `${fmt(w.semana_inicio)} – ${fmt(w.semana_fin)}`;
+  }
+  // Encabezado compacto exclusivo de la hoja S-140 (no cambia el selector).
+  function compactWeekText(w) {
+    const parse = value => {
+      const [year, month, day] = String(value).split('-').map(Number);
+      return { year, month, day };
+    };
+    const a = parse(w.semana_inicio);
+    const b = parse(w.semana_fin);
+    const months = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO',
+      'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+    if (a.year === b.year && a.month === b.month) {
+      return `${a.day} – ${b.day} ${months[a.month - 1]} ${a.year}`;
+    }
+    if (a.year === b.year) {
+      return `${a.day} ${months[a.month - 1]} – ${b.day} ${months[b.month - 1]} ${a.year}`;
+    }
+    return `${a.day} ${months[a.month - 1]} ${a.year} – ${b.day} ${months[b.month - 1]} ${b.year}`;
   }
   function saveKey(){
     const [top,bottom] = chosenPair();
@@ -177,7 +227,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const mins=Number(p.duracion_minutos);
     return t+(Number.isFinite(mins)&&mins>0?` (${Number.isInteger(mins)?mins:String(mins).replace('.',',')} min${mins===1?'':'s' }.)`:'');
   }
-  const edit = (value,key) => `<span contenteditable="true" spellcheck="false" data-edit-key="${html(key)}" data-allow-text-edit="true" data-source-text="${html(value)}">${html(value)}</span>`;
+  const edit = (value,key,allowTextEdit=true) => `<span contenteditable="true" spellcheck="false" data-edit-key="${html(key)}" data-allow-text-edit="${allowTextEdit}" data-source-text="${html(value)}">${html(value)}</span>`;
   const editableName=(value,key,cssClass='assigned-person')=>`<span class="${cssClass}" contenteditable="true" spellcheck="false" data-edit-key="${html(key)}">${html(value)}</span>`;
   const leader='<span class="assignee-leader" aria-hidden="true"></span>';
   function assignee(part, slotRows, pubs){
@@ -186,7 +236,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const person=(role,cssClass='assigned-person')=>editableName(byRole(role),`puesto:${part.id}:${role}`,cssClass);
     const roles = new Set(slots.map(s=>s.puesto));
     if(roles.has('estudiante') && roles.has('ayudante'))return `<span class="assignee-col"><span class="role-label">Estudiante/Ayudante:</span><span class="assigned-pair">${person('estudiante','assigned-name')}<span class="pair-separator">›</span><span class="pair-last">${person('ayudante','assigned-name')}${leader}</span></span></span>`;
-    if(roles.has('conductor') && roles.has('lector'))return `<span class="assignee-col"><span class="role-label">Conductor/Lector:</span><span class="assigned-pair">${person('conductor','assigned-name')}<span class="pair-separator">›</span><span class="pair-last">${person('lector','assigned-name')}${leader}</span></span></span>`;
+    if(roles.has('conductor') && roles.has('lector'))return `<span class="assignee-col assignee-reader"><span class="role-label">Conductor/Lector:</span><span class="assigned-pair">${person('conductor','assigned-name')}<span class="pair-separator">›</span><span class="pair-last">${person('lector','assigned-name')}${leader}</span></span></span>`;
     if(roles.has('estudiante'))return `<span class="assignee-col assignee-student"><span class="role-label">Estudiante:</span><span class="role-leader"></span>${person('estudiante')}</span>`;
     if(roles.has('oracion'))return `<span class="assignee-col"><span class="role-label">Oración:</span>${person('oracion')}${leader}</span>`;
     const slot=slots.find(s=>s.puesto!=='oracion');
@@ -195,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function row(p,slotRows,pubs,elapsed,extraAssignee=''){
     return `<div class="program-row"><span class="time-col">${html(timeText(elapsed))}</span><span class="part-wrap"><span class="part-col" contenteditable="true" spellcheck="false" data-edit-key="parte:${html(p.id)}:titulo" data-allow-text-edit="true" data-source-text="${html(titleText(p))}">${html(titleText(p))}</span><span class="row-leader" aria-hidden="true"></span></span>${extraAssignee||assignee(p,slotRows,pubs)}</div>`;
   }
-  function section(key,label,rows){return rows?`<div class="section-container section-${key}"><div class="section-title-bar"><span>${label}</span></div>${rows}</div>`:'';}
+  function section(key,label,rows){return rows?`<div class="section-container section-${key}"><div class="section-heading"><div class="section-title-bar"><span>${label}</span></div>${key==='tesoros'||key==='maestros'?'<span class="section-auditorio">Auditorio principal</span>':''}</div>${rows}</div>`:'';}
   function renderMeeting(w,parts,slots,pubs,start,presidents=new Map()){
     if(!w)return '<p style="font-size:11px">Sin reunión seleccionada.</p>';
     const weekParts=parts.filter(p=>p.programa_id===w.id).sort((a,b)=>a.orden-b.orden);
@@ -203,7 +253,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const initial=weekParts.find(p=>p.tipo==='oracion'||p.seccion==='apertura'&&/oraci[oó]n/i.test(p.titulo));
     const final=weekParts.filter(p=>p.tipo==='oracion').at(-1);
     const own=a=>nameOf(pubs.get(asign.find(s=>s.parte_id===a?.id&&s.puesto==='oracion')?.publicador_id));
-    let out = `<div class="meta-grid"><div class="meta-left">${edit(`${weekText(w)} | LECTURA: ${w.referencia_biblica||''}`,`semana:${w.id}:lectura`)}</div></div>`;
+    let out = `<div class="meta-grid"><div class="meta-left">${edit(`${compactWeekText(w)} | ${w.referencia_biblica||''}`,`semana:${w.id}:lectura`,false)}</div><div class="meta-right"><div class="meta-role-line"><span class="role-label">Presidente:</span>${editableName(nameOf(pubs.get(presidents.get(w.id))),`semana:${w.id}:presidente`)}</div></div></div>`;
     let elapsed=start, current=null, buffer='';
     const labels={tesoros:'TESOROS DE LA BIBLIA',maestros:'SEAMOS MEJORES MAESTROS',vida:'NUESTRA VIDA CRISTIANA'};
     const flush=()=>{if(current&&buffer)out+=section(current,labels[current],buffer);buffer='';};
@@ -217,9 +267,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if(sec!==current){flush();current=sec;}
       let extra='';
       if(p.tipo==='cancion' && p.seccion==='apertura'){
-        extra=`<span class="assignee-col assignee-opening"><span class="role-label">Presidente:</span>${editableName(nameOf(pubs.get(presidents.get(w.id))),`semana:${w.id}:presidente`)}${leader}</span>`;
-      } else if(p.tipo==='introduccion'){
-        extra=`<span class="assignee-col assignee-opening"><span class="role-label">Oración:</span>${editableName(own(initial),`semana:${w.id}:oracion_inicial`)}${leader}</span>`;
+        extra=`<span class="assignee-col assignee-opening"><span class="role-label">Oración:</span>${editableName(own(initial),`semana:${w.id}:oracion_inicial`)}</span>`;
       }
       if(p.tipo==='cancion' && p.seccion==='cierre' && final){
         extra=`<span class="assignee-col"><span class="role-label">Oración:</span>${editableName(own(final),`semana:${w.id}:oracion_final`)}${leader}</span>`;
@@ -233,7 +281,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if(!top)throw new Error('No hay semana seleccionada.');
     const a=top.id,b=bottom?.id || '';
     $('week-top-label').textContent=weekText(top);
-    $('week-bottom-label').textContent=bottom ? weekText(bottom) : 'Sin reunión (última semana impar)';
+    $('week-bottom-label').textContent=bottom ? weekText(bottom) : 'Mitad inferior libre (fin de esta guía)';
     state('Cargando las reuniones y los nombres…');
     const requestId=++requestNumber;
     const ids=[a,b].filter(Boolean);
@@ -289,7 +337,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const topOver=halvesOverfull();
     const rowSummary=`Arriba: ${filledA}/${countA} asignados`+(bottom?` · Abajo: ${filledB}/${countB} asignados`:' · Mitad inferior vacía');
     console.info('[S-140] Asignaciones reales leídas por reunion_id:',{arriba:{semana:top.semana_inicio,asignados:filledA,total:countA},abajo:bottom?{semana:bottom.semana_inicio,asignados:filledB,total:countB}:null});
-    const prefix=(countA===0||(bottom&&countB===0))?'ATENCIÓN: No se encontraron puestos para alguna semana. ':'Hoja '+(Math.floor(weeks.findIndex(w=>w.id===a)/2)+1)+' · ';
+    const info = chosenPairInfo();
+    const prefix=(countA===0||(bottom&&countB===0))?'ATENCIÓN: No se encontraron puestos para alguna semana. ':`${guideTitle(info.key)} · Hoja ${info.sheetNumber} · `;
     state(prefix+rowSummary+` · ${pending} puesto(s) vacíos.`+(topOver?' ATENCIÓN: el contenido supera su mitad.':''));
   }
   // EXPORTACIÓN COMPLETA: fuente de datos Supabase y edición visual por pareja.
@@ -303,7 +352,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Conservar lo que se ve en la hoja actual antes de generar las otras.
     persistCurrentSettings();
     button.disabled=true;
-    const pairCount=Math.ceil(weeks.length/2);
+    const pairs = allPairs();
+    const pairCount=pairs.length;
     const originalStatus=status.textContent;
     const staging=document.createElement('div');
     staging.id='vmc-pdf-staging';
@@ -336,7 +386,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'letter',compress:true});
       const maxWidth=215.9,maxHeight=279.4;
       for(let i=0;i<pairCount;i++){
-        const top=weeks[2*i], bottom=weeks[2*i+1]||null;
+        const {top, bottom} = pairs[i];
         const key=`vmc_s140_hoja_${top.id}_${bottom?.id||'ninguna'}`;
         let stored={};
         try {stored=JSON.parse(localStorage.getItem(key)||'{}')||{};} catch {stored={};}
@@ -427,14 +477,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     const { data: isAdmin, error: adminError } = await client.rpc('es_admin_vmc');
     if (adminError) throw adminError;
     if (isAdmin !== true) throw new Error('La sesión actual no tiene acceso de administrador.');
-    weeks=checked(await client.from('programas_semanales').select('id,semana_inicio,semana_fin,referencia_biblica').order('semana_inicio',{ascending:true}),'programas_semanales');
-    if(!weeks.length){state('No hay programas semanales en Supabase.');return;}
+    const availableWeeks=checked(await client.from('programas_semanales').select('id,semana_inicio,semana_fin,referencia_biblica').order('semana_inicio',{ascending:true}),'programas_semanales');
+    if(!availableWeeks.length){state('No hay programas semanales en Supabase.');return;}
     const params=new URLSearchParams(location.search);
     const requested=params.get('programa_id')||params.get('semana')||params.get('semana_inicio');
-    const ix=Math.max(0,weeks.findIndex(w=>w.id===requested||w.semana_inicio===requested));
-    const options=weeks.map((w,i)=>`<option value="${html(w.id)}">Semana ${i+1} · ${html(weekText(w))}</option>`).join('');
-    $('week-select').innerHTML=options;
-    $('week-select').value=weeks[ix]?.id||'';
+    // El botón "Abrir editor S-140" envía programa_id: ese programa determina
+    // la ÚNICA guía visible. Sin parámetro, abrir la guía más reciente.
+    const selectedWeek=requested
+      ? availableWeeks.find(w=>w.id===requested||w.semana_inicio===requested)
+      : availableWeeks[availableWeeks.length-1];
+    if(!selectedWeek){
+      state('Error: La semana solicitada no está disponible en Supabase. Vuelve a Reuniones y selecciónala de nuevo.');
+      return;
+    }
+    const activeGuideKey=guideKey(selectedWeek);
+    weeks=availableWeeks.filter(w=>guideKey(w)===activeGuideKey);
+    // La lista, las parejas y la exportación PDF se limitan a esta sola guía.
+    $('week-select').innerHTML=`<optgroup label="${html(guideTitle(activeGuideKey))}">`+
+      weeks.map((w,i)=>`<option value="${html(w.id)}">Semana ${i+1} · ${html(weekText(w))}</option>`).join('')+
+      '</optgroup>';
+    $('week-select').value=selectedWeek.id;
+    // El PDF ya no exporta el historial de guías: solamente la guía abierta.
+    $('btn-export-pdf').textContent='Exportar PDF de esta guía';
     await loadPage();
   }catch(e){state('Error: '+e.message);console.error('[S-140]',e);}
 });

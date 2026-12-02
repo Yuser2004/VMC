@@ -4,7 +4,10 @@
   const root = document.getElementById('vmc-asignaciones');
   if (!root) return;
   const $ = id => document.getElementById(id);
-  const weekSelect = $('assignWeek'), partsBox = $('assignParts');
+  const guideSelect = $('assignGuide'), weekSelect = $('assignWeek'), partsBox = $('assignParts');
+  const weekStep = $('assignWeekStep'), actionsPanel = $('assignActions');
+  const guideMeta = $('assignGuideMeta'), weekMeta = $('assignWeekMeta');
+  let guides = new Map(), selectedGuideId = '';
   const saveButton = $('assignSave'), refreshButton = $('assignRefresh');
   const summary = $('assignSummary');
   const pickerIds = ['assignPickerSearch','assignPickerGender','assignPickerRole','assignPickerPrivilege'];
@@ -35,7 +38,13 @@
     return db;
   }
   function fmt(date){if(!date)return '';const [y,m,d]=date.split('-').map(Number);return new Intl.DateTimeFormat('es-CO',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));}
-  function setBusy(value){loading=value;weekSelect.disabled=value;saveButton.disabled=value||!dirty;refreshButton.disabled=value;}
+  function setBusy(value){
+    loading=value;
+    guideSelect.disabled=value || guides.size===0;
+    weekSelect.disabled=value || !selectedGuideId;
+    saveButton.disabled=value || !dirty;
+    refreshButton.disabled=value;
+  }
   function sortSlots(a,b){return (RANK[a.puesto]??50)-(RANK[b.puesto]??50)||(a.puesto_orden??1)-(b.puesto_orden??1)||a.puesto.localeCompare(b.puesto);}
   function changed(){dirty=(presidenteId||null)!==(originalPresidenteId||null)||assignments.some(a=>(a.publicador_id||null)!==(original.get(a.id)||null));saveButton.disabled=loading||!dirty;summary.dataset.dirty=dirty?'yes':'no';}
   function normalized(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
@@ -172,26 +181,91 @@
     }
     changed();
   }
-  async function loadWeeks(){
-    if(dirty&&!confirm('Hay cambios sin guardar. ¿Descartarlos y actualizar?'))return;
-    setBusy(true);status('Cargando semanas guardadas…');
+  // Las guías de actividades abarcan dos meses: enero-febrero, marzo-abril, etc.
+  // La consulta actual a programas_semanales no devuelve el origen EPUB, así que
+  // organizamos las semanas persistidas por su periodo bimestral sin tocar la BD.
+  const MONTHS = ['enero','febrero','marzo','abril','mayo','junio',
+    'julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function guideForWeek(w){
+    const [year,month]=String(w.semana_inicio||'').split('-').map(Number);
+    if(!Number.isInteger(year)||!Number.isInteger(month)||month<1||month>12)return null;
+    const firstMonth = month % 2 === 0 ? month-1 : month;
+    const id = `${year}_${String(firstMonth).padStart(2,'0')}`;
+    return {id, label:`Guía ${MONTHS[firstMonth-1][0].toUpperCase()+MONTHS[firstMonth-1].slice(1)} y ${MONTHS[firstMonth]} de ${year}`};
+  }
+  function shortDate(date){
+    const [y,m,d]=String(date).split('-').map(Number);
+    return `${d} ${MONTHS[m-1]?.slice(0,3) || ''}`;
+  }
+  function clearWeek(){
+    presidenteId=null;originalPresidenteId=null;currentProgram=null;
+    assignments=[];original.clear();dirty=false;
+    summary.hidden=true;partsBox.replaceChildren();
+    saveButton.disabled=true;
+    actionsPanel.hidden=true;
+    const editor=$('openS140Editor');if(editor)editor.disabled=true;
+  }
+  function fillWeeks(guideId,previousWeek=''){
+    const guide=guides.get(guideId);
+    weekSelect.replaceChildren();
+    const initial=node('option','','Selecciona una semana…');initial.value='';weekSelect.append(initial);
+    weekStep.hidden=!guide;
+    if(!guide){
+      weekMeta.textContent='Elige una semana para ver sus partes y asignaciones.';
+      weekSelect.disabled=true;
+      return '';
+    }
+    for(const w of guide.weeks){
+      const opt=node('option','',`${shortDate(w.semana_inicio)} – ${shortDate(w.semana_fin)} · ${w.referencia_biblica || 'Lectura no indicada'}`);
+      opt.value=w.id;weekSelect.append(opt);
+    }
+    if(guide.weeks.some(w=>w.id===previousWeek))weekSelect.value=previousWeek;
+    weekSelect.disabled=loading;
+    weekMeta.textContent=`${guide.weeks.length} semana(s) disponibles en esta guía.`;
+    return weekSelect.value;
+  }
+  async function loadWeeks(options={}){
+    if(dirty&&!confirm('Hay cambios sin guardar. ¿Descartarlos y actualizar las guías?'))return;
+    const preferredGuide = options?.preferredGuideId || guideSelect.value;
+    const preferredWeek = weekSelect.value;
+    setBusy(true);status('Cargando guías y semanas guardadas…');
     try{
       const db=await ensureAdmin();
-      const {data,error}=await db.from('programas_semanales').select('id,semana_inicio,semana_fin,referencia_biblica').order('semana_inicio',{ascending:false});
+      const {data,error}=await db.from('programas_semanales')
+        .select('id,semana_inicio,semana_fin,referencia_biblica')
+        .order('semana_inicio',{ascending:true});
       if(error)throw error;
-      const selected=weekSelect.value;
-      weekSelect.replaceChildren();
-      const first=node('option','','Selecciona una semana…');first.value='';weekSelect.append(first);
-      for(const w of data||[]){const opt=node('option','',`${fmt(w.semana_inicio)} — ${fmt(w.semana_fin)}${w.referencia_biblica?' · '+w.referencia_biblica:''}`);opt.value=w.id;weekSelect.append(opt);}
-      if((data||[]).some(w=>w.id===selected))weekSelect.value=selected;
-      status(`${(data||[]).length} semana(s) disponibles.`,'success');
-      if(weekSelect.value)await loadWeek(weekSelect.value);
-      else {presidenteId=null;originalPresidenteId=null;currentProgram=null;assignments=[];dirty=false;summary.hidden=true;partsBox.replaceChildren();}
-    }catch(e){status(`No se pudieron cargar las semanas: ${e.message}`,'error');}
+      const next=new Map();
+      for(const w of data||[]){
+        const info=guideForWeek(w);
+        if(!info)continue;
+        if(!next.has(info.id))next.set(info.id,{...info,weeks:[]});
+        next.get(info.id).weeks.push(w);
+      }
+      guides=next;
+      guideSelect.replaceChildren();
+      const first=node('option','',guides.size?'Selecciona una guía…':'No hay guías guardadas');
+      first.value='';guideSelect.append(first);
+      for(const guide of [...guides.values()].sort((a,b)=>b.id.localeCompare(a.id))){
+        const opt=node('option','',`${guide.label} · ${guide.weeks.length} semanas`);
+        opt.value=guide.id;guideSelect.append(opt);
+      }
+      selectedGuideId=guides.has(preferredGuide)?preferredGuide:'';
+      guideSelect.value=selectedGuideId;
+      guideMeta.textContent=guides.size
+        ? `${guides.size} guía(s) disponibles · ${(data||[]).length} semana(s) guardadas. Selecciona una guía para comenzar.`
+        : 'Todavía no hay guías guardadas. Importa tu primer EPUB o JSON en la sección inferior.';
+      const restored=fillWeeks(selectedGuideId,selectedGuideId?preferredWeek:'');
+      if(restored)await loadWeek(restored);
+      else clearWeek();
+      if(!restored)status(guides.size
+        ? 'Selecciona una guía y luego una semana para comenzar a asignar.'
+        : 'No hay semanas guardadas. Importa una guía EPUB o JSON.','info');
+    }catch(e){status(`No se pudieron cargar las guías: ${e.message}`,'error');}
     finally{setBusy(false);changed();}
   }
   async function loadWeek(programId){
-    if(!programId){presidenteId=null;originalPresidenteId=null;currentProgram=null;assignments=[];original.clear();dirty=false;summary.hidden=true;partsBox.replaceChildren();saveButton.disabled=true;return;}
+    if(!programId){clearWeek();return;}
     setBusy(true);status('Cargando partes, puestos y publicadores…');
     try{
       const db=await ensureAdmin();
@@ -209,9 +283,10 @@
       assignments=(slotData||[]).map(a=>({...a}));
       original=new Map(assignments.map(a=>[a.id,a.publicador_id||null]));
       dirty=false;
+      actionsPanel.hidden=false;
       render();
       status('Selecciona los publicadores y pulsa Guardar asignaciones.','success');
-    }catch(e){presidenteId=null;originalPresidenteId=null;currentProgram=null;assignments=[];original.clear();dirty=false;summary.hidden=true;partsBox.replaceChildren();status(`No se pudo cargar la semana: ${e.message}`,'error');}
+    }catch(e){clearWeek();status(`No se pudo cargar la semana: ${e.message}`,'error');}
     finally{setBusy(false);changed();}
   }
   partsBox.addEventListener('click',e=>{
@@ -229,13 +304,25 @@
   });
   picker.addEventListener('close',()=>{pickerSlotId=null;const opener=pickerOpener;pickerOpener=null;if(opener?.isConnected)opener.focus();});
   picker.addEventListener('click',e=>{if(e.target===picker)closePicker();});
+  guideSelect.addEventListener('change',()=>{
+    if(dirty&&!confirm('Hay asignaciones sin guardar. ¿Descartar cambios y cambiar de guía?')){
+      guideSelect.value=selectedGuideId;return;
+    }
+    selectedGuideId=guideSelect.value;
+    clearWeek();
+    fillWeeks(selectedGuideId);
+    status(selectedGuideId
+      ? 'Guía seleccionada. Ahora elige una de sus semanas para continuar.'
+      : 'Selecciona una guía para consultar sus semanas.','info');
+  });
   weekSelect.addEventListener('change',async()=>{
     if(dirty&&!confirm('Hay asignaciones sin guardar. ¿Descartar cambios?')){
       weekSelect.value=currentProgram?.id||'';return;
     }
+    actionsPanel.hidden=!weekSelect.value;
     await loadWeek(weekSelect.value);
   });
-  refreshButton.addEventListener('click',loadWeeks);
+  refreshButton.addEventListener('click',()=>loadWeeks());
   saveButton.addEventListener('click',async()=>{
     if(!dirty||!currentProgram)return;
     const issue=validateAssignments();
@@ -262,6 +349,8 @@
   let initialized=false;
   function onRoute(){if(location.hash.slice(1)==='reuniones'&&!initialized){initialized=true;loadWeeks();}}
   window.addEventListener('hashchange',onRoute);
-  window.addEventListener('vmc-programa-guardado',()=>{if(initialized)loadWeeks();});
+  window.addEventListener('vmc-programa-guardado',event=>{
+    if(initialized)loadWeeks({preferredGuideId:event.detail?.grupo_id||''});
+  });
   onRoute();
 })();

@@ -154,8 +154,10 @@
         else if (!semana.lectura && seccion === 'apertura') semana.lectura = t;
         continue;
       }
-      if (tag !== 'h3') continue;
-      const numero = t.match(RE_NUMERO);
+      // En algunas guías las canciones, oraciones y palabras iniciales/finales
+      // se encuentran en <p>, no en <h3>. Hay que analizar ambos elementos.
+      if (tag !== 'h3' && tag !== 'p') continue;
+      const numero = tag === 'h3' ? t.match(RE_NUMERO) : null;
       if (numero) {
         let duracion = null;
         let indicaciones = '';
@@ -177,27 +179,38 @@
         incluir(seccion, 'parte', t, duracion, Number(numero[1]), indicaciones);
         continue;
       }
-      // Apertura: canción + oración + palabras de introducción.
-      if (seccion === 'apertura' && /canci[oó]n\s*\d+/iu.test(t) && /introducci[oó]n/iu.test(t)) {
-        const cancion = t.match(/canci[oó]n\s*(\d+)/iu);
-        const duracion = t.match(RE_MINUTOS);
-        incluir('apertura', 'cancion', `Canción ${cancion[1]}`);
-        incluir('apertura', 'oracion', 'Oración inicial');
-        incluir('apertura', 'introduccion', 'Palabras de introducción', duracion ? Number(duracion[1].replace(',', '.')) : null);
-        continue;
-      }
-      // Cierre: conclusión + canción + oración, incluso cuando están en un mismo H3.
-      if (/palabras de conclusi[oó]n/iu.test(t)) {
+      // La conclusión suele ser un <h3>, y la canción final un <p> posterior.
+      if (/^palabras de conclusi[oó]n\b/iu.test(t)) {
         const duracion = t.match(RE_MINUTOS);
         incluir('cierre', 'conclusion', 'Palabras de conclusión', duracion ? Number(duracion[1].replace(',', '.')) : null);
+        seccion = 'cierre';
+        // Compatibilidad si un EPUB futuro trae todo en el mismo encabezado.
         const cancion = t.match(/canci[oó]n\s*(\d+)/iu);
         if (cancion) incluir('cierre', 'cancion', `Canción ${cancion[1]}`);
         if (/oraci[oó]n/iu.test(t)) incluir('cierre', 'oracion', 'Oración final');
         continue;
       }
-      // Canción intermedia en su posición real, no al principio del JSON.
-      const song = t.match(/^canci[oó]n\s*(\d+)\b/iu);
-      if (song) incluir(seccion, 'cancion', `Canción ${song[1]}`);
+      // Canciones de apertura, intermedia y cierre: el número está en un <p>
+      // en la edición enero-febrero 2027. El texto puede usar espacio NBSP.
+      const cancion = t.match(/^canci[oó]n\s*(\d+)\b/iu);
+      if (cancion) {
+        incluir(seccion, 'cancion', `Canción ${cancion[1]}`);
+        if (seccion === 'apertura') {
+          if (/oraci[oó]n/iu.test(t)) incluir('apertura', 'oracion', 'Oración inicial');
+          if (/palabras de introducci[oó]n/iu.test(t)) {
+            const duracion = t.match(RE_MINUTOS);
+            incluir('apertura', 'introduccion', 'Palabras de introducción', duracion ? Number(duracion[1].replace(',', '.')) : null);
+          }
+        } else if (seccion === 'cierre' && /oraci[oó]n/iu.test(t)) {
+          incluir('cierre', 'oracion', 'Oración final');
+        }
+        continue;
+      }
+      // Compatibilidad con una introducción en párrafo independiente.
+      if (seccion === 'apertura' && /^palabras de introducci[oó]n\b/iu.test(t)) {
+        const duracion = t.match(RE_MINUTOS);
+        incluir('apertura', 'introduccion', 'Palabras de introducción', duracion ? Number(duracion[1].replace(',', '.')) : null);
+      }
     }
     const numeradas = semana.partes.filter(p => p.numero_visible !== null);
     if (!numeradas.length) warnings.push(`No se encontraron partes numeradas en ${etiqueta}.`);

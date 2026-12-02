@@ -559,7 +559,6 @@ body {
     display: inline !important;
     flex: 0 1 auto;
     width: auto !important;
-    max-width: 94%;
     min-width: 0;
 }
 
@@ -771,3 +770,253 @@ body {
 #vmc-pdf-staging { position:fixed;top:0;left:-10000px;width:215.9mm;pointer-events:none;z-index:-1; }
 #vmc-pdf-staging .vmc-pdf-page { box-shadow:none!important; margin:0!important; }
 #vmc-pdf-staging [contenteditable="true"] { outline:none!important;background:transparent!important; }
+
+
+/* ========================================================================
+   S-140 · alineación uniforme de participantes (noviembre 2026)
+   Los nombres arrancan en una sola guía vertical. Los dos participantes
+   se leen como una frase continua, sin columnas vacías reservadas.
+   No cambia las dimensiones de página ni la distribución de las semanas.
+   ======================================================================== */
+
+/* La tercera columna conserva su ubicación a la derecha del título. */
+.printable-sheet .program-row {
+    grid-template-columns: 34px minmax(0, 1fr) 12%; /* 52% */
+    column-gap: 6px;
+}
+
+/* Mismo ancho de etiqueta en todas las filas, incluso cuando no la hay. */
+.printable-sheet .assignee-col {
+    --s140-label-width: 137px;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+    text-align: left;
+}
+.printable-sheet .assignee-col > .role-label {
+    flex: 0 0 var(--s140-label-width);
+    width: var(--s140-label-width);
+    min-width: 0;
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+/* Una persona, sin etiqueta: también arranca en la guía de nombres. */
+.printable-sheet .assignee-single:not(:has(> .role-label))::before {
+    content: "";
+    display: block;
+    flex: 0 0 var(--s140-label-width);
+}
+.printable-sheet .assignee-col > .assigned-person {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+/* La guía decorativa debe rellenar detrás del nombre, no empujarlo. */
+.printable-sheet .assignee-col > .assignee-leader {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 3px;
+}
+/* El nombre de Lectura de la Biblia no va más lejos por la línea guía. */
+.printable-sheet .assignee-student > .role-leader { display: none; }
+.printable-sheet .assignee-student > .assigned-person {
+    flex: 0 1 auto;
+    white-space: normal;
+    text-align: left;
+}
+
+/* Estudiante/Ayudante y Conductor/Lector: dos nombres seguidos, con
+   separador discreto; se eliminan las dos columnas rígidas de nombres. */
+.printable-sheet .assigned-pair {
+    display: flex;
+    flex: 1 1 0;
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    width: auto;
+    min-width: 0;
+    gap: 2px 5px;
+    text-align: left;
+}
+.printable-sheet .assigned-pair > .assigned-name,
+.printable-sheet .assigned-pair > .pair-last > .assigned-name {
+    display: inline;
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.printable-sheet .assigned-pair > .pair-last { display: contents; }
+.printable-sheet .assigned-pair > .pair-separator {
+    display: inline;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1;
+    vertical-align: baseline;
+}
+.printable-sheet .assigned-pair .assignee-leader {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 0 2px 3px;
+}
+/* También funciona en la impresión y en el PDF construido desde HTML. */
+@media print {
+    .printable-sheet .assignee-col,
+    .printable-sheet .assigned-pair { break-inside: avoid; }
+}
+
+
+/* ================================================================
+   S-140 – RETORNO A LA RETÍCULA DEL FORMATO ORIGINAL
+   La tercera columna se divide en: etiqueta (52%) y nombre (48%).
+   Las etiquetas de estudiante se alinean a la izquierda; las de
+   oración, presidente y conductor a la derecha. Sin líneas guía.
+   ================================================================ */
+.printable-sheet { --sheet-font-size: 11.5px; }
+.printable-sheet .program-row {
+  grid-template-columns: 34px minmax(0,1fr) 60%;
+  column-gap: 6px;
+}
+.printable-sheet .row-leader,
+.printable-sheet .assignee-leader,
+.printable-sheet .role-leader,
+.printable-sheet .meeting-divider,
+.printable-sheet > .meeting-divider { display: none !important; }
+/* Suprimimos el bloque del separador sin alterar las mitades del papel. */
+.printable-sheet .section-heading { position: relative; width: 100%; margin: 4px 0 3px; }
+.printable-sheet .section-heading .section-title-bar {
+  width: 55%; max-width: 55%; margin: 0;
+}
+.printable-sheet .section-auditorio {
+  left: calc(76% + 0.7%) !important;
+  position: absolute; left: 76%; top: 50%; transform: translateY(-50%);
+  font-size: .82em; font-weight: 600; color: #62666d;
+  white-space: nowrap;
+}
+/* Restaurar jerarquía tipográfica del S-140 original */
+.printable-sheet .role-label {font-size: .78em;font-weight: 600;color: #5b626e;}
+/* Los nombres de todas las partes empiezan en la MISMA coordenada. */
+.printable-sheet .assignee-col {
+  --s140-label-width: 52%;
+  display: grid !important;
+  grid-template-columns: 52% minmax(0,1fr);
+  align-items: baseline;
+  column-gap: 8px !important;
+  min-width: 0;
+  width: 100%;
+  font-weight: 600;
+}
+.printable-sheet .assignee-col > .role-label {
+  display: block; grid-column: 1;
+  width: auto; min-width: 0;
+  padding-right: 6px; margin: 0;
+  text-align: right; white-space: nowrap;
+}
+/* Etiquetas de estudiante y de demostraciones a la IZQUIERDA. */
+.printable-sheet .assignee-student > .role-label,
+.printable-sheet .assignee-col:has(> .assigned-pair):not(.assignee-reader) > .role-label {
+  text-align: left; padding-right: 2px;
+}
+/* Conductor/Lector se alinea a la DERECHA como el original. */
+.printable-sheet .assignee-col.assignee-reader > .role-label {text-align:right;padding-right:6px;}
+.printable-sheet .assignee-col > .assigned-person {
+  grid-column: 2; min-width: 0;
+  margin: 0; text-align:left; white-space:normal;
+}
+.printable-sheet .assignee-col.assignee-single::before {
+  display:none !important;
+}
+/* Par en línea, sin columnas adicionales entre nombres. */
+.printable-sheet .assigned-pair {
+  grid-column: 2; display:flex !important;
+  flex-flow:row wrap; align-items:baseline; justify-content:flex-start;
+  width: 100%; gap: 2px 4px; min-width: 0;
+}
+.printable-sheet .assigned-pair .pair-last { display:contents; }
+.printable-sheet .assigned-pair .pair-separator {
+  display:inline; width:auto; min-width:0;
+  font-size: .95em; color:#6b7280;
+}
+.printable-sheet .assigned-name {white-space:normal;min-width:0;}
+/* Fecha, Presidente y Oración (en el propio encabezado de reunión). */
+.printable-sheet .meta-grid {
+  display:grid; grid-template-columns: 52% minmax(0,1fr);
+  align-items:start; gap: 0;
+  margin-bottom: 3px;
+}
+.printable-sheet .meta-left {min-width:0;padding-right:6px;}
+.printable-sheet .meta-right {min-width:0;width:100%;text-align:left;}
+.printable-sheet .meta-role-line {
+  display:grid;grid-template-columns:52% minmax(0,1fr);
+  column-gap: 8px !important;
+  align-items:baseline;
+  white-space:normal;
+}
+.printable-sheet .meta-role-line .role-label {
+  text-align:right;padding-right:6px;margin:0;
+  font-size:.78em;
+}
+.printable-sheet .meta-role-line .assigned-person {text-align:left;}
+@media print {
+  .printable-sheet .row-leader,
+  .printable-sheet .assignee-leader,
+  .printable-sheet .role-leader,
+  .printable-sheet > .meeting-divider {display:none!important;}
+}
+
+
+/* =====================================================================
+   ÚNICO AJUSTE RESPECTO A LA VERSIÓN ESTABLE ANTERIOR:
+   ampliar levemente el espacio útil de la última columna SIN cambiar
+   la cuadrícula de títulos, etiquetas, horas ni distribución de página.
+   ===================================================================== */
+.printable-sheet { --s140-name-shift: 9px; }
+/* Conserva las barras a la mitad, tal como estaban configuradas. */
+.printable-sheet .section-heading .section-title-bar {
+    width: 50% !important;
+    max-width: 50% !important;
+}
+/* Mover SOLO los nombres de la última columna, no sus etiquetas. */
+.printable-sheet .assignee-col > .assigned-person,
+.printable-sheet .assignee-col > .assigned-pair,
+.printable-sheet .meta-role-line > .assigned-person {
+    position: relative;
+    left: calc(-1 * var(--s140-name-shift));
+    width: calc(100% + var(--s140-name-shift));
+}
+/* =====================================================
+   AJUSTE FINAL S-140
+   Más espacio para nombres sin cortar los títulos
+   ===================================================== */
+
+/* 1. Recuperar el ancho de los títulos de las partes */
+.printable-sheet .program-row {
+    grid-template-columns: 34px minmax(0, 1fr) 48% !important;
+    column-gap: 6px !important;
+}
+
+/* 2. Reducir únicamente la columna de etiquetas */
+.printable-sheet .assignee-col {
+    grid-template-columns: 40% minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+}
+
+/* 3. Alinear Presidente con la columna de nombres */
+.printable-sheet .meta-role-line {
+    grid-template-columns: 40% minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+}
+
+/* 4. Alinear Auditorio principal con los nombres */
+.printable-sheet .section-auditorio {
+    left: calc(72.2% - var(--s140-name-shift, 9px)) !important;
+}
