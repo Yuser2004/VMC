@@ -1020,3 +1020,85 @@ body {
 .printable-sheet .section-auditorio {
     left: calc(72.2% - var(--s140-name-shift, 9px)) !important;
 }
+
+/* ============================================
+   EDITOR S-140: PANEL LATERAL PLEGABLE
+   ============================================ */
+
+.control-panel {
+  transition:
+    width 0.25s ease,
+    min-width 0.25s ease,
+    padding 0.25s ease,
+    opacity 0.2s ease;
+}
+
+body.editor-panel-collapsed .control-panel {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.preview-workspace {
+  position: relative;
+  transition: padding 0.25s ease;
+}
+
+/* Botón flotante siempre accesible */
+.editor-panel-toggle {
+  position: fixed;
+  top: 16px;
+  left: 332px;
+  z-index: 1000;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #475569;
+  border-radius: 12px;
+
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 18px;
+
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+
+  transition:
+    left 0.25s ease,
+    background 0.2s ease;
+}
+
+.editor-panel-toggle:hover {
+  background: #334155;
+}
+
+body.editor-panel-collapsed .editor-panel-toggle {
+  left: 16px;
+}
+
+@media (max-width: 760px) {
+  .editor-panel-toggle {
+    left: 12px;
+    top: 12px;
+  }
+
+  body.editor-panel-collapsed .editor-panel-toggle {
+    left: 12px;
+  }
+}
+
+/* Nunca incluir el botón en impresión o PDF */
+@media print {
+  .editor-panel-toggle {
+    display: none !important;
+  }
+}

@@ -8,8 +8,12 @@
 </head>
 <body>
 <div class="editor-layout">
-<aside class="control-panel no-print">
-  <div class="panel-header"><h2><i class="fa-solid fa-sliders"></i> Editor S-140</h2><a href="index.html" class="btn-secondary">Volver</a></div>
+<aside class="control-panel no-print" id="editorControlPanel">
+  <div class="panel-header"><h2><i class="fa-solid fa-sliders"></i> Editor S-140</h2>
+    <a href="index.html#reuniones" class="btn-secondary">
+      <i class="fa-solid fa-arrow-left"></i> Volver 
+    </a>
+  </div>
   <div class="accordion-section"><h3>Hoja que se va a imprimir</h3>
     <div class="control-group"><label for="week-select">Selecciona cualquier semana</label><select id="week-select"></select></div>
     <div class="editor-pair-summary" id="pair-summary" aria-live="polite">
@@ -42,21 +46,106 @@
     <small style="display:block;color:#94a3b8;line-height:1.4;margin-top:8px">PDF carta vertical: dos reuniones por página, en orden. Conserva los ajustes de cada hoja en este navegador.</small>
   </div>
 </aside>
-<main class="preview-workspace"><div class="printable-sheet" id="sheet-template">
-  <div class="sheet-half sheet-top-half" id="sheet-top-half">
-    <div class="sheet-header"><h1 class="editable-congregation" contenteditable="true" spellcheck="false">CONGREGACIÓN: LOS ANDES</h1><span class="sheet-subtitle" contenteditable="true" spellcheck="false">Programa para la reunión de entre semana</span></div>
-    <div id="meeting-a" class="meeting-block"></div>
+
+<main class="preview-workspace">
+
+  <!-- Botón para ocultar y mostrar el panel lateral -->
+  <button
+    type="button"
+    id="toggleEditorPanel"
+    class="editor-panel-toggle no-print"
+    aria-label="Ocultar panel de controles"
+    aria-expanded="true"
+    aria-controls="editorControlPanel"
+    title="Ocultar panel de controles"
+  >
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <!-- Hoja S-140 -->
+  <div class="printable-sheet" id="sheet-template">
+
+    <div class="sheet-half sheet-top-half" id="sheet-top-half">
+      <div class="sheet-header">
+        <h1 class="editable-congregation"
+            contenteditable="true"
+            spellcheck="false">
+          CONGREGACIÓN: LOS ANDES
+        </h1>
+        <span class="sheet-subtitle"
+              contenteditable="true"
+              spellcheck="false">
+          Programa para la reunión de entre semana
+        </span>
+      </div>
+
+      <div id="meeting-a" class="meeting-block"></div>
+    </div>
+
+    <div class="meeting-divider" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <div class="sheet-half sheet-bottom-half" id="sheet-bottom-half">
+      <div id="meeting-b" class="meeting-block"></div>
+    </div>
+
+    <div class="sheet-footer-code">S-140-S 11/23</div>
+
   </div>
-  <div class="meeting-divider" aria-hidden="true"><span></span></div>
-  <div class="sheet-half sheet-bottom-half" id="sheet-bottom-half">
-    <div id="meeting-b" class="meeting-block"></div>
-  </div>
-  <div class="sheet-footer-code">S-140-S 11/23</div>
-</div></main>
+
+</main>
+
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script src="js/editor.js?v=20261202-fecha-compacta-1"></script>
+
+<script>
+(() => {
+  const toggle = document.getElementById('toggleEditorPanel');
+  const panel = document.getElementById('editorControlPanel');
+
+  if (!toggle || !panel) return;
+
+  const key = 'vmc_editor_panel_oculto';
+
+  function setCollapsed(collapsed) {
+    document.body.classList.toggle(
+      'editor-panel-collapsed',
+      collapsed
+    );
+
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+
+    toggle.setAttribute(
+      'aria-label',
+      collapsed ? 'Mostrar panel de controles' : 'Ocultar panel de controles'
+    );
+
+    toggle.title = collapsed
+      ? 'Mostrar panel de controles'
+      : 'Ocultar panel de controles';
+
+    panel.setAttribute('aria-hidden', String(collapsed));
+    panel.inert = collapsed;
+
+    toggle.innerHTML = collapsed
+      ? '<i class="fa-solid fa-angles-right"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+
+    localStorage.setItem(key, String(collapsed));
+  }
+
+  setCollapsed(localStorage.getItem(key) === 'true');
+
+  toggle.addEventListener('click', () => {
+    setCollapsed(
+      !document.body.classList.contains('editor-panel-collapsed')
+    );
+  });
+})();
+</script>
 </body></html>
